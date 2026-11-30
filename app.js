@@ -1,4 +1,5 @@
-//Ashley Feliz 2025-0903
+// Ashley Feliz 2025-0903
+// Carga la configuración antes de acceder a las variables del entorno.
 require('dotenv').config()
 
 const express = require('express')
@@ -7,9 +8,11 @@ const mongoose = require('mongoose')
 const app = express()
 app.use(express.json())
 
+// Los routers mantienen las rutas separadas de la configuración del servidor.
 app.use('/productos', require('./routes/productoRoutes'))
 app.use('/auth', require('./routes/authRoutes'))
 
+// El servidor solo inicia cuando MongoDB y la clave JWT están configurados.
 const iniciarServidor = async () => {
     if (!process.env.MONGODB_URI) {
         console.error('Error: configura MONGODB_URI en el archivo .env')

@@ -1,5 +1,7 @@
+// Ashley Feliz 2025-0903
 const Producto = require('../models/Producto')
 
+// Comparte la validación del cuerpo entre las operaciones de creación y edición.
 const validarDatosProducto = ({ nombre, descripcion, precio }) => {
     if (
         typeof nombre !== 'string' || nombre.trim() === '' ||

@@ -1,7 +1,9 @@
+// Ashley Feliz 2025-0903
 const jwt = require('jsonwebtoken')
 
 const verificarToken = (req, res, next) => {
     const encabezado = req.headers.authorization
+    // Acepta únicamente el formato Authorization: Bearer <token>.
     const coincidencia = /^Bearer\s+(\S+)$/i.exec(encabezado || '')
 
     if (!coincidencia) {

@@ -1,3 +1,4 @@
+// Ashley Feliz 2025-0903
 const express = require('express')
 const verificarToken = require('../middlewares/auth')
 const {
@@ -10,6 +11,7 @@ const {
 
 const router = express.Router()
 
+// Las lecturas son públicas; las operaciones que modifican datos requieren JWT.
 router.get('/', listarProductos)
 router.get('/:id', obtenerProducto)
 router.post('/', verificarToken, crearProducto)

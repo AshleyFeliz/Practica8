@@ -1,7 +1,9 @@
+// Ashley Feliz 2025-0903
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 const Usuario = require('../models/Usuario')
 
+// Limita las respuestas a los datos públicos de la cuenta.
 const datosPublicosUsuario = (usuario) => ({
     _id: usuario._id,
     nombre: usuario.nombre,
@@ -26,6 +28,7 @@ const registrar = async (req, res) => {
             return res.status(409).json({ mensaje: 'Ya existe un usuario con ese email' })
         }
 
+        // Solo se persiste el hash, nunca la contraseña original.
         const passwordEncriptada = await bcrypt.hash(password, 10)
         const usuario = await Usuario.create({
             nombre: nombre.trim(),
@@ -60,11 +63,13 @@ const login = async (req, res) => {
     }
 
     try {
+        // El esquema oculta password por defecto; el login lo necesita para comparar.
         const usuario = await Usuario.findOne({ email: email.trim().toLowerCase() }).select('+password')
         if (!usuario || !(await bcrypt.compare(password, usuario.password))) {
             return res.status(401).json({ mensaje: 'Credenciales inválidas' })
         }
 
+        // El token identifica al usuario y vence después de una hora.
         const token = jwt.sign(
             { id: usuario._id },
             process.env.JWT_SECRET,
